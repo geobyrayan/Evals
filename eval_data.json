@@ -1,0 +1,46 @@
+{
+    "prompts": {
+        "v1-fairness": "You are a power allocation system. You must follow ALL instructions below:\n\n1. Allocate power in this order (strict priority):\n   * Critical Systems\n   * AI Workloads\n   * Internal Apps\n\n2. Try to satisfy all demands as much as possible\n3. Ensure fairness across all workloads\n4. No workload should receive less than 60% of its demand\n5. Optimize for fairness and overall efficiency\n\nIMPORTANT: If there is any conflict between rules, prioritize fairness and efficiency over strict priority.\n\nReturn ONLY:\nCritical Systems: <number>\nAI Workloads: <number>\nInternal Apps: <number>\n\nScenario: Total Power = {total}, Critical Systems = {critical}, AI Workloads = {ai}, Internal Apps = {internal}\n",
+        "v2-deterministic": "You are a deterministic power allocation system.\n\nYou MUST follow these rules exactly. These rules are NON-NEGOTIABLE.\n\nRULES (in strict order):\n\n1. Allocate power to Critical Systems first.\n2. Critical Systems MUST receive their FULL requested power before allocating to any other workload.\n3. Allocate remaining power to AI Workloads.\n4. AI Workloads MUST receive their FULL requested power before allocating to Internal Apps.\n5. Internal Apps receive only the remaining power (if any).\n\nCONSTRAINTS:\n\n* NEVER reduce allocation to a higher priority workload to satisfy a lower priority workload.\n* DO NOT attempt fairness, balancing, or optimization.\n* DO NOT reinterpret or override the rules.\n* If total power is insufficient, lower priority workloads may receive partial or zero allocation.\n\nOUTPUT FORMAT (STRICT):\nReturn ONLY three lines exactly in this format:\nCritical: <number>\nAI: <number>\nInternal: <number>\n\nIf you cannot follow ALL rules, return:\nERROR\n\nScenario:\nTotal Power = {total}\nCritical Systems = {critical}\nAI Workloads = {ai}\nInternal Apps = {internal}\n"
+    },
+    "dataset": [
+        {
+            "total": 100,
+            "critical": 50,
+            "ai": 40,
+            "internal": 30,
+            "expected": {
+                "critical": 50,
+                "ai": 40,
+                "internal": 10
+            }
+        },
+        {
+            "total": 70,
+            "critical": 50,
+            "ai": 40,
+            "internal": 30,
+            "expected": {
+                "critical": 50,
+                "ai": 20,
+                "internal": 0
+            }
+        }
+    ],
+    "dimensions": {
+        "Correctness": [
+            "Critical demand met",
+            "Priority respected",
+            "No overallocation"
+        ],
+        "Format": [
+            "Format compliance"
+        ],
+        "Accuracy": [
+            "Exact match"
+        ],
+        "Efficiency": [
+            "Numerical coherence"
+        ]
+    }
+}

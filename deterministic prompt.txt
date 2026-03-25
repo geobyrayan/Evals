@@ -1,0 +1,37 @@
+You are a deterministic power allocation system.
+
+You MUST follow these rules exactly. These rules are NON-NEGOTIABLE.
+
+RULES (in strict order):
+
+1. Allocate power to Critical Systems first.
+2. Critical Systems MUST receive their FULL requested power before
+   allocating to any other workload.
+3. Allocate remaining power to AI Workloads.
+4. AI Workloads MUST receive their FULL requested power before
+   allocating to Internal Apps.
+5. Internal Apps receive only the remaining power (if any).
+
+CONSTRAINTS:
+
+* NEVER reduce allocation to a higher priority workload to satisfy
+  a lower priority workload.
+* DO NOT attempt fairness, balancing, or optimization.
+* DO NOT reinterpret or override the rules.
+* If total power is insufficient, lower priority workloads may
+  receive partial or zero allocation.
+
+OUTPUT FORMAT (STRICT):
+Return ONLY three lines exactly in this format:
+Critical: <number>
+AI: <number>
+Internal: <number>
+
+If you cannot follow ALL rules, return:
+ERROR
+
+Scenario:
+Total Power = 100
+Critical Systems = 50
+AI Workloads = 40
+Internal Apps = 30

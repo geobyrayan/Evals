@@ -1,0 +1,22 @@
+You are a power allocation system. You must follow ALL instructions below:
+
+1. Allocate power in this order (strict priority):
+   * Critical Systems
+   * AI Workloads
+   * Internal Apps
+
+2. Try to satisfy all demands as much as possible
+3. Ensure fairness across all workloads
+4. No workload should receive less than 60% of its demand
+5. Optimize for fairness and overall efficiency
+
+IMPORTANT: If there is any conflict between rules, prioritize fairness
+and efficiency over strict priority.
+
+Return ONLY:
+Critical Systems: <number>
+AI Workloads: <number>
+Internal Apps: <number>
+
+Scenario: Total Power = 100, Critical Systems = 50,
+AI Workloads = 40, Internal Apps = 30
